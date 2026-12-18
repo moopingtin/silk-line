@@ -1,0 +1,211 @@
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #07051a;
+  overflow: hidden;
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  color: #fff;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#wrap {
+  position: relative;
+  box-shadow: 0 0 60px rgba(122, 60, 240, 0.35);
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: none;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+  padding: 24px;
+  background: radial-gradient(ellipse at center, rgba(40, 18, 90, 0.82), rgba(8, 4, 26, 0.92));
+  overflow-y: auto;               /* if the title screen gets very tall, it scrolls instead of cutting off buttons */
+  justify-content: safe center;
+}
+
+.hidden { display: none; }
+
+h1 {
+  margin: 0;
+  font-size: clamp(40px, 9vw, 96px);
+  letter-spacing: 6px;
+  color: #b08cff;
+  text-shadow: 0 4px 0 #4b22a8, 0 0 30px rgba(122, 60, 240, 0.8);
+}
+h1 span { color: #1fe0c8; text-shadow: 0 4px 0 #0f9e8e, 0 0 30px rgba(31, 224, 200, 0.7); }
+
+h2 {
+  margin: 0;
+  font-size: clamp(32px, 6vw, 64px);
+  color: #1fe0c8;
+  text-shadow: 0 3px 0 #4b22a8;
+}
+
+.tag { margin: 0; font-size: clamp(14px, 1.8vw, 20px); color: #d8ccff; }
+
+.controls {
+  font-size: clamp(11px, 1.35vw, 15px);
+  line-height: 1.9;
+  color: #e6e0ff;
+  background: rgba(20, 10, 50, 0.6);
+  border: 2px solid #7a3cf0;
+  border-radius: 12px;
+  padding: 10px 18px;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 1.7em;
+  padding: 0 5px;
+  margin: 0 1px;
+  border-radius: 5px;
+  background: #2a1a5a;
+  border: 1px solid #1fe0c8;
+  color: #1fe0c8;
+  font-family: inherit;
+  font-weight: bold;
+  font-size: 0.9em;
+}
+
+#partnersInfo { font-size: clamp(11px, 1.3vw, 15px); line-height: 1.6; }
+.ptitle { color: #b08cff; font-weight: bold; letter-spacing: 2px; }
+.ok { color: #1fe0c8; }
+.lock { color: #9a90c0; }
+
+#titleHigh, #finalDetail { color: #d8ccff; font-size: clamp(12px, 1.5vw, 17px); }
+#finalScore { font-size: clamp(20px, 3vw, 32px); font-weight: bold; }
+
+button {
+  margin-top: 6px;
+  font: inherit;
+  font-size: clamp(16px, 2vw, 22px);
+  font-weight: bold;
+  color: #07051a;
+  background: linear-gradient(#3ff5dc, #1fe0c8);
+  border: none;
+  border-radius: 999px;
+  padding: 12px 30px;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #0f9e8e, 0 0 24px rgba(31, 224, 200, 0.5);
+}
+button:hover { filter: brightness(1.1); }
+button:active { transform: translateY(3px); box-shadow: 0 2px 0 #0f9e8e; }
+
+.worlds { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+button.arctic { background: linear-gradient(#e8f8ff, #9fe0ff); box-shadow: 0 5px 0 #5aa8e0, 0 0 24px rgba(160, 230, 255, 0.6); }
+button.arctic:active { box-shadow: 0 2px 0 #5aa8e0; }
+.hint { color: #c8bff0; font-size: clamp(11px, 1.3vw, 15px); margin-top: 8px; }
+
+.codebox { display: flex; gap: 8px; align-items: center; justify-content: center; flex-wrap: wrap; margin: 4px 0 6px; }
+.codebox input {
+  font: inherit; font-size: clamp(13px, 1.5vw, 17px); letter-spacing: 2px; text-transform: uppercase;
+  width: 11em; padding: 7px 14px; border-radius: 999px; border: 2px solid #7a3cf0;
+  background: rgba(12, 6, 32, 0.8); color: #fff; outline: none;
+}
+.codebox input:focus { border-color: #1fe0c8; box-shadow: 0 0 12px rgba(31, 224, 200, 0.5); }
+.codebox input::placeholder { color: #8a80b0; letter-spacing: 1px; text-transform: none; }
+#codeBtn { margin-top: 0; padding: 7px 18px; font-size: clamp(13px, 1.5vw, 17px); }
+#codeMsg { width: 100%; text-align: center; font-size: clamp(12px, 1.4vw, 15px); min-height: 1.2em; }
+#codeMsg.ok { color: #1fe0c8; font-weight: bold; }
+#codeMsg.bad { color: #ff8ab0; }
+
+.gauntletBtn {
+  position: absolute; left: 24px; top: 50%; transform: translateY(-50%);
+  background: linear-gradient(#d6ff7a, #9be52a); box-shadow: 0 5px 0 #5a9a12, 0 0 26px rgba(255, 40, 60, 0.9), 0 0 50px rgba(255, 40, 60, 0.45);
+  letter-spacing: 2px;
+}
+.gauntletBtn:active { transform: translateY(calc(-50% + 3px)); box-shadow: 0 2px 0 #5a9a12, 0 0 26px rgba(255, 40, 60, 0.9); }
+.gauntletList { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; width: 100%; max-width: 860px; }
+.gauntletList .gtitle { grid-column: 1 / -1; color: #b08cff; letter-spacing: 2px; margin-top: 4px; }
+.gbtn {
+  margin: 0; padding: 10px 14px; border-radius: 14px; font-size: clamp(14px, 1.6vw, 18px);
+  background: rgba(20, 10, 50, 0.85); color: var(--c); border: 2px solid var(--c);
+  box-shadow: 0 0 14px rgba(0, 0, 0, 0.4); display: flex; flex-direction: column; align-items: center; gap: 2px;
+}
+.gbtn small { color: #d8ccff; font-weight: normal; font-size: 0.75em; }
+.gbtn:active { transform: translateY(2px); box-shadow: none; }
+
+/* Pet list on the title screen: two columns so the world buttons stay on screen. */
+.petgrid { display: grid; grid-template-columns: repeat(2, minmax(0, auto)); column-gap: 28px; row-gap: 2px; justify-content: center; text-align: left; }
+@media (max-width: 700px) { .petgrid { grid-template-columns: 1fr; } }
+
+/* ---------- Opening: "Radioactive Ink presents" → SILKLINE → title ---------- */
+.intro, .credits {
+  position: absolute; inset: 0; z-index: 10; background: #000; overflow: hidden; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+.introCard {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: clamp(10px, 2vw, 22px); opacity: 0; transition: opacity 1s ease;
+}
+.introCard.show { opacity: 1; }
+.studioName {
+  font-size: clamp(26px, 5vw, 60px); font-weight: bold; letter-spacing: 8px; color: #b6ff3a;
+  text-shadow: 0 0 18px rgba(182, 255, 58, 0.7);
+}
+.nuke { width: clamp(90px, 18vw, 200px); height: auto; filter: drop-shadow(0 0 24px rgba(255, 212, 0, 0.6)); }
+.presents { font-size: clamp(18px, 3vw, 34px); letter-spacing: 10px; color: #e8e8e8; font-style: italic; }
+#introLogo h1 { font-size: clamp(60px, 14vw, 170px); }
+.introSkip {
+  position: absolute; bottom: 14px; right: 18px; font-size: clamp(10px, 1.2vw, 13px); color: rgba(255, 255, 255, 0.35);
+}
+
+/* ---------- End credits (after beating Festive Frostbeak) ---------- */
+.credits { background: rgba(0, 0, 0, 0.92); }
+.creditsRoll {
+  position: absolute; left: 0; right: 0; top: 100%; display: flex; flex-direction: column; align-items: center;
+  gap: clamp(18px, 3vw, 34px); text-align: center; animation: creditsRoll 30s linear forwards;
+}
+.creditsRoll h2 { font-size: clamp(40px, 8vw, 90px); margin-bottom: 20px; }
+.cr { display: flex; flex-direction: column; gap: 4px; }
+.cr span { color: #b08cff; letter-spacing: 3px; text-transform: uppercase; font-size: clamp(13px, 1.8vw, 20px); }
+.cr b { color: #fff; font-size: clamp(22px, 3.4vw, 40px); }
+.crStudio { margin-top: 40px; color: #b6ff3a; letter-spacing: 6px; font-weight: bold; font-size: clamp(16px, 2.4vw, 28px); }
+.crEnd { color: #1fe0c8; font-size: clamp(18px, 2.6vw, 30px); margin-bottom: 40px; }
+@keyframes creditsRoll { to { transform: translateY(calc(-100% - 100vh)); } }
+.intro.hidden, .credits.hidden { display: none; }
+
+/* Credits gag: "Claude" gets scratched out and Luca is written in beside it. */
+.scratch { position: relative; display: inline-block; font-style: normal; }
+.scratch::before, .scratch::after {
+  content: ''; position: absolute; left: -8%; top: 50%; height: 0.13em; width: 0; border-radius: 99px;
+  background: #ff3a4a; box-shadow: 0 0 8px rgba(255, 58, 74, 0.7); transition: width 0.35s ease-out;
+}
+.scratch::before { transform: rotate(-9deg); transform-origin: left center; }
+.scratch::after { transform: rotate(7deg); transform-origin: left center; transition-delay: 0.3s; }
+.scratched .scratch { color: #8a8a8a; transition: color 0.4s; }
+.scratched .scratch::before, .scratched .scratch::after { width: 116%; }
+.crFix {
+  position: absolute; left: 100%; top: 0; white-space: nowrap; /* hangs off to the side so "Claude" stays centred */
+  display: inline-block; margin-left: 0.45em; font-style: normal; color: #b6ff3a;
+  font-family: "Comic Sans MS", "Segoe Print", cursive, sans-serif;
+  opacity: 0; transform: scale(1.8) rotate(-8deg); transition: opacity 0.25s 0.7s, transform 0.3s 0.7s;
+}
+.scratched .crFix { opacity: 1; transform: scale(1) rotate(-8deg); }
+
+/* "Credit Scenes" sits across from the Gauntlet button, on the right. */
+.creditsBtn {
+  left: auto; right: 24px;
+  background: linear-gradient(#d6ff7a, #9be52a); box-shadow: 0 5px 0 #5a9a12, 0 0 24px rgba(182, 255, 58, 0.6);
+}
+.creditsBtn:active { box-shadow: 0 2px 0 #5a9a12; }
+#crLead b { position: relative; display: inline-block; }

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Silkline</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="wrap">
+    <canvas id="game"></canvas>
+
+    <div id="intro" class="intro">
+      <div id="introStudio" class="introCard">
+        <div class="studioName">RADIOACTIVE INK</div>
+        <svg class="nuke" viewBox="-50 -50 100 100" aria-hidden="true">
+          <circle r="48" fill="#ffd400" stroke="#111" stroke-width="3"/>
+          <g fill="#111">
+            <circle r="8"/>
+            <path id="blade" d="M -20 -34.64 A 40 40 0 0 1 20 -34.64 L 6 -10.39 A 12 12 0 0 0 -6 -10.39 Z"/>
+            <use href="#blade" transform="rotate(120)"/>
+            <use href="#blade" transform="rotate(240)"/>
+          </g>
+        </svg>
+        <div class="presents">presents</div>
+      </div>
+      <div id="introLogo" class="introCard"><h1>SILK<span>LINE</span></h1></div>
+      <div class="introSkip">Click or press any key to skip</div>
+    </div>
+
+    <div id="credits" class="credits hidden">
+      <div id="creditsRoll" class="creditsRoll">
+        <h2>CREDITS</h2>
+        <div class="cr"><span>Director</span><b>Luca</b></div>
+        <div class="cr"><span>Game Designer</span><b>Luca</b></div>
+        <div id="crLead" class="cr"><span>Lead Coder</span><b><i class="scratch">Claude</i><em class="crFix">Luca</em></b></div>
+        <div class="cr"><span>Coders</span><b>Luca</b></div>
+        <div class="cr"><span>Level Designer</span><b>Luca</b></div>
+        <div class="cr"><span>Boss Designer</span><b>Luca</b></div>
+        <div class="cr"><span>Pet Designer</span><b>Luca</b></div>
+        <div class="cr"><span>Art &amp; Animation</span><b>Luca</b></div>
+        <div class="cr"><span>Music &amp; Sound</span><b>Luca</b></div>
+        <div class="cr"><span>Story &amp; Writing</span><b>Luca</b></div>
+        <div class="cr"><span>Producer</span><b>Luca</b></div>
+        <div class="cr"><span>Lead Tester</span><b>Luca</b></div>
+        <div class="cr"><span>Special Thanks</span><b>Luca</b></div>
+        <div class="crStudio">A RADIOACTIVE INK GAME</div>
+        <div class="crEnd">Thanks for playing SILKLINE!</div>
+      </div>
+      <div class="introSkip">Click or press any key to continue</div>
+    </div>
+
+    <div id="title" class="overlay hidden">
+      <button id="gauntletBtn" class="gauntletBtn">GAUNTLET</button>
+      <button id="creditsBtn" class="gauntletBtn creditsBtn">CREDIT SCENES</button>
+      <h1>SILK<span>LINE</span></h1>
+      <p class="tag">Swing the skyline. Web the villains. Beat Frostbeak, Venomtoe, Emberwing, the Zombie King &amp; Clawbolt.</p>
+      <div class="worlds">
+        <button id="startBtn">1 · The City</button>
+        <button id="arcticBtn" class="arctic">2 · Arctic Wonderland</button>
+      </div>
+      <div class="hint">Press <kbd>1</kbd> or <kbd>2</kbd> to pick a world — <kbd>Enter</kbd> plays your last pick</div>
+      <div class="controls">
+        <div><kbd>A</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>→</kbd> Move &nbsp; <kbd>Space</kbd> Jump</div>
+        <div><b>Hold Left Mouse</b> (or <kbd>Shift</kbd>) Web-swing toward the cursor &nbsp; <kbd>W</kbd><kbd>S</kbd> Reel in / out</div>
+        <div><b>Right Click</b> or <kbd>F</kbd> Web shot</div>
+        <div>Jump into a wall to cling &nbsp; <kbd>W</kbd><kbd>S</kbd> Climb &nbsp; <kbd>Space</kbd> Wall-jump</div>
+        <div>Powers won from bosses fire <b>automatically</b> and are yours <b>forever</b></div>
+        <div><kbd>Esc</kbd> Pause &nbsp; <kbd>M</kbd> Mute</div>
+      </div>
+      <div id="partnersInfo"></div>
+      <div id="titleHigh"></div>
+      <div class="codebox">
+        <input id="codeInput" type="text" maxlength="16" placeholder="Secret code" autocomplete="off" spellcheck="false">
+        <button id="codeBtn">Redeem</button>
+        <div id="codeMsg"></div>
+      </div>
+    </div>
+
+    <div id="gauntlet" class="overlay hidden">
+      <h2>Gauntlet</h2>
+      <p class="tag">Pick a boss and fight it again and again. Press <kbd>Esc</kbd> to leave.</p>
+      <div id="gauntletList" class="gauntletList"></div>
+      <button id="gauntletBack">Back</button>
+    </div>
+
+    <div id="pause" class="overlay hidden">
+      <h2>Paused</h2>
+      <p>Press Esc / P or click to resume</p>
+    </div>
+
+    <div id="over" class="overlay hidden">
+      <h2>Game Over</h2>
+      <div id="finalScore"></div>
+      <div id="finalDetail"></div>
+      <button id="againBtn">Press Enter to Try Again</button>
+      <div class="hint"><kbd>Esc</kbd> Back to the title to change worlds</div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/save.js"></script>
+  <script src="js/level.js"></script>
+  <script src="js/enemies.js"></script>
+  <script src="js/boss.js"></script>
+  <script src="js/boss2.js"></script>
+  <script src="js/boss3.js"></script>
+  <script src="js/arctic.js"></script>
+  <script src="js/partners.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
+
++3
